@@ -141,38 +141,6 @@ def plot_daily_demand(df):
     plt.tight_layout()
     plt.show()
 
-
-def plot_demand_heatmap(df):
-    """Visualize transaction volume by day and hour."""
-
-    days = ["Monday", "Tuesday", "Wednesday", "Thursday",
-            "Friday", "Saturday", "Sunday"]
-
-    demand_table = df.pivot_table(
-        index="day_of_week",
-        columns="hour",
-        values="transaction_id",
-        aggfunc="nunique",
-        fill_value=0
-    )
-
-    demand_table = demand_table.reindex(days)
-
-    plt.figure(figsize=(14, 6))
-
-    sns.heatmap(
-        demand_table,
-        cmap="YlOrBr",
-        annot=True,
-        fmt="g"
-    )
-
-    plt.title("Customer Demand by Day and Hour")
-    plt.xlabel("Hour of the Day")
-    plt.ylabel("Day of the Week")
-    plt.tight_layout()
-    plt.show()
-
 import plotly.express as px
 
 
@@ -181,11 +149,7 @@ def plot_monthly_revenue(df):
 
     monthly_sales = df.copy()
 
-    monthly_sales["year_month"] = (
-        monthly_sales["transaction_date"]
-        .dt.to_period("M")
-        .astype(str)
-    )
+    monthly_sales["year_month"] = monthly_sales["transaction_date"].dt.to_period("M").astype(str)
 
     monthly_sales = monthly_sales.groupby(
         ["year_month", "store_location"]
