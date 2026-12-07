@@ -93,28 +93,6 @@ def plot_category_revenue(df):
     plt.show()
 
 
-def plot_category_revenue(df):
-    """Display total revenue by product category."""
-
-    category_sales = df.groupby("product_category")["revenue"].sum()
-
-    category_sales = category_sales.sort_values(ascending=False)
-
-    plt.figure(figsize=(12, 6))
-
-    sns.barplot(
-        x=category_sales.values,
-        y=category_sales.index,
-        color="peru"
-    )
-
-    plt.title("Total Revenue by Product Category")
-    plt.xlabel("Total Revenue ($)")
-    plt.ylabel("Product Category")
-    plt.tight_layout()
-    plt.show()
-
-
 def plot_hourly_demand(df):
     """Display transaction volume by hour of the day."""
 
@@ -353,25 +331,6 @@ def plot_model_comparison(results):
     plt.legend()
     plt.tight_layout()
     plt.show()
-
-
-def plot_model_comparison(results):
-    """Compare prediction errors across regression models."""
-
-    results[["MAE", "RMSE"]].plot(
-        kind="bar",
-        figsize=(10, 6),
-        color=["saddlebrown", "peru"]
-    )
-
-    plt.title("Machine Learning Model Performance")
-    plt.xlabel("Regression Model")
-    plt.ylabel("Prediction Error (Transactions)")
-    plt.xticks(rotation=0)
-    plt.legend()
-    plt.tight_layout()
-    plt.show()
-
 
 def baseline_model(y_train, y_test):
     """Predict demand using average historical transaction volume."""
